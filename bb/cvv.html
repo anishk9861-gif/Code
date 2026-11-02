@@ -1,14 +1,825 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>My Profile</title>
-</head>
+<meta charset="UTF-8">
+<title>Git & GitHub Master Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap');
 
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #2b2b2b;
+    color: #231f20;
+    line-height: 1.5;
+    font-size: 12.5px;
+  }
+
+  /* Page Container matching System_Programming_Study_Guide.pdf */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background-color: #faf6ee;
+    margin: 0 auto 20px auto;
+    padding: 16mm 16mm 14mm 16mm;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  @media print {
+    body { background-color: #faf6ee; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* Signature Multi-Colour Top Strip from screenshot */
+  .top-rainbow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, 
+      #e86f2c 0%, #e86f2c 20%, 
+      #1b9e85 20%, #1b9e85 40%, 
+      #3b66d6 40%, #3b66d6 60%, 
+      #8b5cf6 60%, #8b5cf6 80%, 
+      #d93870 80%, #d93870 100%);
+  }
+
+  /* Mustard Banner Header with White Circle Number */
+  .topic-banner {
+    background-color: #d99b26;
+    border-radius: 12px;
+    padding: 10px 18px 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .topic-num {
+    width: 38px;
+    height: 38px;
+    background-color: #faf6ee;
+    color: #8a5a00;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .topic-titles {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topic-cat {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #4a3000;
+    margin-bottom: 1px;
+  }
+
+  .topic-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1200;
+    letter-spacing: -0.3px;
+  }
+
+  /* Intro Paragraph & Yellow Keyword Highlighting */
+  .intro-text {
+    font-size: 12.5px;
+    color: #3d352e;
+    margin-bottom: 12px;
+  }
+
+  mark {
+    background-color: #f9e076;
+    color: #1a1200;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    background-color: #efe8d8;
+    color: #b91c1c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #dfd3bc;
+  }
+
+  /* Signature "WRITE THIS" Box from screenshot */
+  .write-this-box {
+    background-color: #ffffff;
+    border: 1.8px solid #e0b44c;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 14px;
+  }
+
+  .wt-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .wt-badge {
+    background-color: #d99b26;
+    color: #1a1200;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .wt-question {
+    font-size: 11.5px;
+    font-style: italic;
+    color: #7c5800;
+    font-weight: 600;
+  }
+
+  .wt-body {
+    font-size: 12px;
+    color: #231f20;
+    line-height: 1.55;
+  }
+
+  /* Diagram White Card Container */
+  .diagram-card {
+    background-color: #ffffff;
+    border: 1.5px solid #e6dec8;
+    border-radius: 12px;
+    padding: 16px 18px 12px 18px;
+    margin-bottom: 14px;
+  }
+
+  .stack-layout {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .stack-bars {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pill-bar {
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pill-bar h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .pill-bar p {
+    font-size: 11px;
+    opacity: 0.92;
+  }
+
+  .pill-cmd {
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.25);
+    white-space: nowrap;
+  }
+
+  .bg-orange { background-color: #e86f2c; }
+  .bg-teal   { background-color: #1b9e85; }
+  .bg-blue   { background-color: #3b66d6; }
+  .bg-dark   { background-color: #231f20; }
+  .bg-purple { background-color: #7c3aed; }
+  .bg-pink   { background-color: #d93870; }
+
+  .side-note {
+    width: 145px;
+    border-left: 3px solid #d93870;
+    padding-left: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .side-note strong {
+    font-size: 11.5px;
+    color: #231f20;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .side-note span {
+    font-size: 10.5px;
+    color: #78716c;
+  }
+
+  .fig-caption {
+    text-align: center;
+    font-size: 10.5px;
+    font-style: italic;
+    color: #8c8273;
+    margin-top: 10px;
+  }
+
+  /* Subheadings & Bullet Lists */
+  .sub-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #231f20;
+    margin: 10px 0 6px 0;
+  }
+
+  ul.study-list {
+    list-style: none;
+    margin-bottom: 12px;
+  }
+
+  ul.study-list li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #3d352e;
+  }
+
+  ul.study-list li::before {
+    content: "•";
+    color: #d99b26;
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+  }
+
+  /* Tables matching Claude study guide */
+  table.study-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid #e6dec8;
+    margin-bottom: 12px;
+    font-size: 11.5px;
+  }
+
+  table.study-table th {
+    background-color: #f3ead6;
+    color: #5c4308;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1.5px solid #e0d4b8;
+  }
+
+  table.study-table td {
+    padding: 7.5px 12px;
+    border-bottom: 1px solid #f0e9da;
+    color: #2c2620;
+    vertical-align: top;
+  }
+
+  table.study-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Callout Boxes: One-Liner (Mustard), Easy Memory (Green), Common Mistake (Red) */
+  .callout-mustard {
+    background-color: #f8ecc9;
+    border-left: 4.5px solid #d99b26;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .callout-mustard .label {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #8a5a00;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .callout-green {
+    background-color: #e6f7f2;
+    border-left: 4.5px solid #1b9e85;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .callout-green .label {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #0f6856;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .callout-red {
+    background-color: #fdeeed;
+    border-left: 4.5px solid #dc2626;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .callout-red .label {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #b91c1c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  /* 3-Card Row (like Page 4 of System Programming Guide) */
+  .card-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .mini-card {
+    background: #ffffff;
+    border: 1.5px solid #d93870;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .mini-card .mini-tag {
+    font-size: 9px;
+    font-weight: 800;
+    color: #b91c1c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .mini-card h4 {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 2px 0 4px 0;
+    color: #1a1200;
+  }
+
+  .mini-card p {
+    font-size: 11px;
+    color: #4a4238;
+    line-height: 1.4;
+  }
+
+  /* Footer */
+  .page-footer {
+    position: absolute;
+    bottom: 8mm;
+    left: 16mm;
+    right: 16mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #9c9180;
+    border-top: 1px solid #e6dec8;
+    padding-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
 <body>
 
-    <h1>My Profile</h1>
+<!-- ==================== PAGE 1: FOUNDATIONS & THE 4 ROOMS ==================== -->
+<div class="page">
+  <div class="top-rainbow"></div>
+
+  <div class="topic-banner">
+    <div class="topic-num">01</div>
+    <div class="topic-titles">
+      <span class="topic-cat">FOUNDATIONS</span>
+      <span class="topic-name">What is Git vs GitHub & The "4 Rooms" Flow?</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    Beginners mix up Git and GitHub constantly. <mark>Git runs locally on your laptop</mark> like a time-machine camera that takes snapshots of your code. <mark>GitHub is the cloud website</mark> where you upload those snapshots so your hackathon team can combine code and back it up online.
+  </p>
+
+  <div class="write-this-box">
+    <div class="wt-header">
+      <span class="wt-badge">CORE CONCEPT</span>
+      <span class="wt-question">"How do Git and GitHub work together when I code in VS Code?"</span>
+    </div>
+    <div class="wt-body">
+      Git is a <mark>distributed version control tool</mark> installed on your computer that tracks file changes offline inside a hidden <code>.git</code> folder. When you edit files in VS Code, your code sits in the <mark>Working Directory</mark>. Running <code>git add</code> moves chosen files into the <mark>Staging Area</mark> (waiting tray). Running <code>git commit</code> permanently saves that snapshot into your <mark>Local Repository</mark>. Finally, <code>git push</code> uploads those snapshots over the internet to <mark>GitHub (Remote Repository)</mark>.
+    </div>
+  </div>
+
+  <div class="diagram-card">
+    <div class="stack-layout">
+      <div class="stack-bars">
+        <div class="pill-bar bg-orange">
+          <div>
+            <h4>4. GitHub Cloud (Remote Repository)</h4>
+            <p>Online website where your team pulls code, views history, and merges Pull Requests</p>
+          </div>
+          <span class="pill-cmd">▲ git push</span>
+        </div>
+        <div class="pill-bar bg-blue">
+          <div>
+            <h4>3. Local Repository (Hidden .git Folder)</h4>
+            <p>Permanent snapshot history saved safely on your laptop (works 100% offline)</p>
+          </div>
+          <span class="pill-cmd">▲ git commit -m "msg"</span>
+        </div>
+        <div class="pill-bar bg-teal">
+          <div>
+            <h4>2. Staging Area (The Waiting Tray)</h4>
+            <p>Holds ONLY the specific files you picked to go into the next snapshot</p>
+          </div>
+          <span class="pill-cmd">▲ git add .</span>
+        </div>
+        <div class="pill-bar bg-dark">
+          <div>
+            <h4>1. Working Directory (Your VS Code Folder)</h4>
+            <p>Where you type code, create files, and edit lines right now</p>
+          </div>
+          <span class="pill-cmd">Start Here</span>
+        </div>
+      </div>
+      <div class="side-note">
+        <strong>Each command moves your code one floor up</strong>
+        <span>Working Folder = your desk.<br><br>Staging = packing the box.<br><br>Commit = taping the box.<br><br>Push = shipping to GitHub.</span>
+      </div>
+    </div>
+    <div class="fig-caption">Fig 1: Where your code sits in the 4-stage Git pipeline (read from bottom 1 to top 4)</div>
+  </div>
+
+  <div class="sub-title">What the letters next to files in VS Code mean</div>
+  <ul class="study-list">
+    <li><strong><code>U</code> (Untracked — Green):</strong> Brand new file you just created. <mark>Git has not tracked it yet</mark>; run <code>git add</code> to include it.</li>
+    <li><strong><code>M</code> (Modified — Yellow):</strong> A file Git already knows about, but <mark>you changed or added lines inside it</mark> since the last commit.</li>
+    <li><strong><code>A</code> (Added — Green):</strong> You ran <code>git add</code>. The file is now sitting inside the <mark>Staging Area waiting to be committed</mark>.</li>
+  </ul>
+
+  <div class="callout-mustard">
+    <div class="label">WHY THE STAGING AREA EXISTS (VIVA / INTERVIEW FAVOURITE)</div>
+    <div>Why not commit straight from the folder? Because if you edited <strong>5 files</strong> (3 fix a bug, 2 are messy tests), the Staging Area lets you pick <mark>only the 3 clean files</mark> (<code>git add login.js</code>) for a clean commit without uploading the messy test files!</div>
+  </div>
+
+  <div class="page-footer">
+    <span>GIT & GITHUB | COMPLETE VS CODE & HACKATHON MASTER GUIDE</span>
+    <span>Page 1</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: INIT VS CLONE VS FORK & CORE COMMANDS ==================== -->
+<div class="page">
+  <div class="top-rainbow"></div>
+
+  <div class="topic-banner">
+    <div class="topic-num">02</div>
+    <div class="topic-titles">
+      <span class="topic-cat">SETUP & DAILY WORKFLOW</span>
+      <span class="topic-name">Init vs Clone vs Fork & Every Command Explained</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    These three starting actions get mixed up constantly. Pick the wrong one and you end up with nested broken folders. Here is the exact difference:
+  </p>
+
+  <div class="card-row-3">
+    <div class="mini-card">
+      <div class="mini-tag">FROM SCRATCH ON LAPTOP</div>
+      <h4>git init</h4>
+      <p>Turns an ordinary folder on your laptop into a Git repo by creating a hidden <code>.git</code> folder. Use <strong>only once</strong> when starting a new project locally.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-tag">DOWNLOAD EXISTING REPO</div>
+      <h4>git clone &lt;url&gt;</h4>
+      <p>Downloads a repo from GitHub to your laptop AND links it automatically. <strong>Never run <code>git init</code> after cloning!</strong></p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-tag">COPY SOMEONE ELSE'S REPO</div>
+      <h4>Fork (Button)</h4>
+      <p>Copies a teacher's or stranger's repo into <strong>your own GitHub account</strong> so you can clone your copy, push changes, and raise a PR.</p>
+    </div>
+  </div>
+
+  <div class="write-this-box">
+    <div class="wt-header">
+      <span class="wt-badge">WORD-BY-WORD BREAKDOWN</span>
+      <span class="wt-question">"What do origin, main, and -u actually mean when pushing from VS Code?"</span>
+    </div>
+    <div class="wt-body">
+      When you run <code>git remote add origin &lt;url&gt;</code>, <mark>origin is NOT a command</mark>—it is simply a <mark>nickname saved for your long GitHub URL</mark> so you don't have to paste the link every time. In <code>git push -u origin main</code>, <code>push</code> means upload, <mark>-u (upstream)</mark> tells Git to remember this branch connection for the future, <code>origin</code> is the GitHub link nickname, and <code>main</code> is the branch name. Because you used <code>-u</code> the first time, from the second time onwards you only type <mark>git push</mark>!
+    </div>
+  </div>
+
+  <table class="study-table">
+    <thead>
+      <tr>
+        <th style="width: 34%;">Command in VS Code Terminal</th>
+        <th style="width: 22%;">When You Run It</th>
+        <th>Exact Meaning in Simple Words</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>git status</code></td>
+        <td>Anytime (Safe)</td>
+        <td>Shows which files are Untracked (red), Modified (red), or Staged in the tray (green).</td>
+      </tr>
+      <tr>
+        <td><code>git add .</code></td>
+        <td>Every time you edit</td>
+        <td>The dot <code>.</code> means <strong>all changed files</strong>. Moves everything into the Staging Area.</td>
+      </tr>
+      <tr>
+        <td><code>git commit -m "message"</code></td>
+        <td>After <code>git add</code></td>
+        <td>Saves a permanent snapshot locally. <code>-m</code> attaches your description note.</td>
+      </tr>
+      <tr>
+        <td><code>git branch -M main</code></td>
+        <td>First time only</td>
+        <td>Renames your current branch to <code>main</code> so it matches GitHub's default name.</td>
+      </tr>
+      <tr>
+        <td><code>git remote add origin &lt;url&gt;</code></td>
+        <td>First time only</td>
+        <td>Saves your GitHub repo link under the nickname <code>origin</code>.</td>
+      </tr>
+      <tr>
+        <td><code>git push -u origin main</code></td>
+        <td>First push only</td>
+        <td>Uploads <code>main</code> to <code>origin</code> and locks in the shortcut (<code>-u</code>). Next time just type <code>git push</code>.</td>
+      </tr>
+      <tr>
+        <td><code>git pull origin main</code></td>
+        <td>Before coding / pushing</td>
+        <td>Downloads and merges the latest code your teammates pushed to GitHub.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-red">
+    <div class="label">COMMON MISTAKE: FORGETTING -m OR CLONING INSIDE ANOTHER REPO</div>
+    <div>
+      <strong>1. Forgetting <code>-m "msg"</code>:</strong> Typing just <code>git commit</code> traps your terminal inside a scary editor called Vim. If stuck, press <code>Esc</code>, type <code>:wq</code>, and hit <code>Enter</code>.<br>
+      <strong>2. Cloning inside a repo:</strong> Always check your terminal path before running <code>git clone</code> so you don't clone a project inside another project folder!
+    </div>
+  </div>
+
+  <div class="callout-green">
+    <div class="label">THE 3-LINE DAILY HABIT (SECOND TIME ONWARDS)</div>
+    <div>Once your folder is connected to GitHub, ignore all setup commands. Every time you code, just run: <strong>1)</strong> <code>git add .</code> &nbsp;→&nbsp; <strong>2)</strong> <code>git commit -m "what I changed"</code> &nbsp;→&nbsp; <strong>3)</strong> <code>git push</code>.</div>
+  </div>
+
+  <div class="page-footer">
+    <span>GIT & GITHUB | COMPLETE VS CODE & HACKATHON MASTER GUIDE</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: .GITIGNORE, BRANCHES & HACKATHON WORKFLOW ==================== -->
+<div class="page">
+  <div class="top-rainbow"></div>
+
+  <div class="topic-banner">
+    <div class="topic-num">03</div>
+    <div class="topic-titles">
+      <span class="topic-cat">HACKATHON SURVIVAL</span>
+      <span class="topic-name">.gitignore, Branching & 4-Person Team Workflow</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    In a hackathon, two things ruin teams: pushing heavy/secret files (<code>node_modules</code>, <code>.env</code>, <code>*.exe</code>) and all 4 teammates pushing straight to <code>main</code> at the same time. Here is how pros prevent both.
+  </p>
+
+  <div class="write-this-box">
+    <div class="wt-header">
+      <span class="wt-badge">HACKATHON RULE #1</span>
+      <span class="wt-question">"How does .gitignore work, and why is it still uploading my .exe or .env file?"</span>
+    </div>
+    <div class="wt-body">
+      A <code>.gitignore</code> file tells Git which files to completely ignore when you run <code>git add .</code> (such as <code>*.exe</code> binaries, <code>node_modules/</code>, and secret <code>.env</code> API keys). <mark>Crucial Catch:</mark> <code>.gitignore</code> only blocks files that have <strong>never been committed before</strong>! If you already pushed <code>.env</code> or <code>a.exe</code> once, Git will keep tracking it. To fix it without deleting your local files, run: <mark>git rm -r --cached .</mark> followed by <code>git add .</code>, <code>git commit -m "fix ignore"</code>, and <code>git push</code>.
+    </div>
+  </div>
+
+  <div class="diagram-card">
+    <div class="stack-layout">
+      <div class="stack-bars">
+        <div class="pill-bar bg-dark">
+          <div>
+            <h4>STEP 1: Pull Latest Main & Create Your Own Feature Branch</h4>
+            <p>Never write code directly on <code>main</code>! Create a safe parallel timeline for your feature.</p>
+          </div>
+          <span class="pill-cmd">git switch -c anish-ui</span>
+        </div>
+        <div class="pill-bar bg-teal">
+          <div>
+            <h4>STEP 2: Code in VS Code, Add & Commit on Your Branch</h4>
+            <p>Build your feature freely. Even if your code has bugs, <code>main</code> stays 100% safe.</p>
+          </div>
+          <span class="pill-cmd">git add . && git commit</span>
+        </div>
+        <div class="pill-bar bg-blue">
+          <div>
+            <h4>STEP 3: Push Your Branch to GitHub</h4>
+            <p>Uploads your branch separately so it doesn't collide with your friends' code.</p>
+          </div>
+          <span class="pill-cmd">git push -u origin anish-ui</span>
+        </div>
+        <div class="pill-bar bg-orange">
+          <div>
+            <h4>STEP 4: Open Pull Request (PR) on GitHub & Merge into Main</h4>
+            <p>Click "Compare & pull request" on GitHub → Merge → Everyone runs <code>git pull origin main</code>!</p>
+          </div>
+          <span class="pill-cmd">Merge PR + git pull</span>
+        </div>
+      </div>
+      <div class="side-note">
+        <strong>The 4-Person Hackathon Loop</strong>
+        <span>Aditya = <code>aditya-auth</code><br>Atharv = <code>atharv-db</code><br>Anish = <code>anish-ui</code><br><br>Zero overwritten code!</span>
+      </div>
+    </div>
+    <div class="fig-caption">Fig 2: How a hackathon team works in parallel branches and merges cleanly via Pull Requests</div>
+  </div>
+
+  <table class="study-table">
+    <thead>
+      <tr>
+        <th style="width: 34%;">Branch Command</th>
+        <th style="width: 26%;">Action</th>
+        <th>Why You Need It in a Hackathon</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>git branch</code></td>
+        <td>Check current branch</td>
+        <td>Shows all branches; the one with <code>*</code> is where you are right now.</td>
+      </tr>
+      <tr>
+        <td><code>git switch -c &lt;name&gt;</code></td>
+        <td>Create + Switch branch</td>
+        <td>Creates a new branch (e.g. <code>anish-api</code>) and moves you inside it immediately.</td>
+      </tr>
+      <tr>
+        <td><code>git switch main</code></td>
+        <td>Switch back to <code>main</code></td>
+        <td>Moves you back to the main timeline when you want to pull updates.</td>
+      </tr>
+      <tr>
+        <td><code>git merge &lt;branch-name&gt;</code></td>
+        <td>Combine branches locally</td>
+        <td>Combines another branch's code into the branch you are currently standing in.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-green">
+    <div class="label">EASY WAY TO REMEMBER: WHAT SHOULD ALWAYS GO INSIDE .GITIGNORE</div>
+    <div>Create <code>.gitignore</code> in the root folder BEFORE your first commit and add these 4 lines:<br>
+    <code>*.exe</code> (C/C++ binaries) &nbsp;|&nbsp; <code>node_modules/</code> (React/JS packages) &nbsp;|&nbsp; <code>venv/</code> or <code>__pycache__/</code> (Python) &nbsp;|&nbsp; <code>.env</code> (API keys).</div>
+  </div>
+
+  <div class="page-footer">
+    <span>GIT & GITHUB | COMPLETE VS CODE & HACKATHON MASTER GUIDE</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: MERGE CONFLICTS & EMERGENCY FIXES ==================== -->
+<div class="page">
+  <div class="top-rainbow"></div>
+
+  <div class="topic-banner">
+    <div class="topic-num">04</div>
+    <div class="topic-titles">
+      <span class="topic-cat">CONFLICTS & RESCUE COMMANDS</span>
+      <span class="topic-name">Fixing Merge Conflicts & Undoing Mistakes in VS Code</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    A <mark>Merge Conflict</mark> is not an error—it simply happens when you and a teammate edit the <strong>exact same line of the exact same file</strong>. Git asks you to pick which line to keep.
+  </p>
+
+  <div class="write-this-box">
+    <div class="wt-header">
+      <span class="wt-badge">10-SECOND VS CODE FIX</span>
+      <span class="wt-question">"What do &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD and &gt;&gt;&gt;&gt;&gt;&gt;&gt; mean in a Merge Conflict?"</span>
+    </div>
+    <div class="wt-body">
+      When a conflict happens, Git inserts markers into the file: everything between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code> is <mark>Current Change (what YOU wrote on your laptop)</mark>. Everything between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> is <mark>Incoming Change (what came from GitHub)</mark>. In VS Code, you don't even have to delete the markers by hand—just click <mark>Accept Current Change</mark>, <mark>Accept Incoming Change</mark>, or <mark>Accept Both Changes</mark> above the line, save the file, and run <code>git add .</code> → <code>git commit -m "fixed"</code> → <code>git push</code>!
+    </div>
+  </div>
+
+  <div class="sub-title">The 5 Emergency "Oh Shoot!" Rescue Commands (When Things Go Wrong)</div>
+
+  <table class="study-table">
+    <thead>
+      <tr>
+        <th style="width: 32%;">The Panic / Error Message</th>
+        <th style="width: 32%;">Exact Command to Run</th>
+        <th>How It Saves You (In Plain Words)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>"Please commit your changes or stash them before you merge/pull"</strong></td>
+        <td><code>git stash</code><br><code>git pull origin main</code><br><code>git stash pop</code></td>
+        <td><code>git stash</code> hides your unfinished edits in a temporary drawer so you can pull cleanly. <code>git stash pop</code> puts your edits right back!</td>
+      </tr>
+      <tr>
+        <td><strong>"Updates were rejected because the remote contains work you do not have"</strong></td>
+        <td><code>git pull origin main</code><br><em>(then)</em><br><code>git push</code></td>
+        <td>Happens when someone edited a file on GitHub.com (like README) or a teammate pushed before you. Pull their changes first, then push!</td>
+      </tr>
+      <tr>
+        <td><strong>"I ran <code>git add .</code> by mistake and staged files I don't want to push!"</strong></td>
+        <td><code>git restore --staged &lt;file&gt;</code><br><em>(or <code>git reset</code> for all)</em></td>
+        <td>Pulls the files back out of the Staging Area without touching or deleting any of the code you wrote.</td>
+      </tr>
+      <tr>
+        <td><strong>"I broke my file and just want it back to how it was at the last commit!"</strong></td>
+        <td><code>git restore &lt;filename&gt;</code></td>
+        <td>Discards unsaved messes in that file and restores the clean version from your last commit.</td>
+      </tr>
+      <tr>
+        <td><strong>"I committed too early or on the wrong branch—undo the commit but KEEP my code!"</strong></td>
+        <td><code>git reset --soft HEAD~1</code></td>
+        <td>Undoes your last commit (<code>HEAD~1</code> = 1 commit back) while keeping every single line of your code untouched in VS Code!</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-red">
+    <div class="label">NEVER RUN THIS IN A TEAM: git push --force</div>
+    <div>Never run <code>git push -f</code> (force push) on a shared hackathon branch! It <mark>wipes out all commits your teammates pushed</mark> and replaces GitHub with only your laptop's history. Always use <code>git pull</code> first instead.</div>
+  </div>
+
+  <div class="callout-mustard">
+    <div class="label">LAST-MINUTE CHEAT SHEET SUMMARY</div>
+    <div>
+      <strong>Start new local project:</strong> <code>git init</code> → <code>git add .</code> → <code>git commit -m "init"</code> → <code>git branch -M main</code> → <code>git remote add origin &lt;url&gt;</code> → <code>git push -u origin main</code>.<br>
+      <strong>Join existing project:</strong> <code>git clone &lt;url&gt;</code> → <code>git switch -c my-branch</code> → code → <code>git add .</code> → <code>git commit -m "msg"</code> → <code>git push -u origin my-branch</code>.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>GIT & GITHUB | COMPLETE VS CODE & HACKATHON MASTER GUIDE</span>
+    <span>Page 4</span>
+  </div>
+</div>
 
 </body>
-
 </html>

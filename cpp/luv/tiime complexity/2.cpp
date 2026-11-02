@@ -30,3 +30,5 @@ int main(){
 
 //o(2) + o(n*n = n^2) = o(n^2)      //this will give error because we are going out of given time complexity.
 
+
+

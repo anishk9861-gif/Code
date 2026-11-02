@@ -1,0 +1,11 @@
+1. Shortcut to copy a sentence without copying - win + alt + down arrow.
+2. toggle sidebar  --->   ctrl + b
+3. close a file  -----> ctrl + w
+
+4. Open a terminal  ------> ctrl + j
+
+
+
+
+
+

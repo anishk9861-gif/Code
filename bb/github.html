@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Git & GitHub Master Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #2b2b2b;
+    color: #231f20;
+    line-height: 1.45;
+    font-size: 12px;
+  }
+
+  /* Page Container matching your Master Guides */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background-color: #faf6ee;
+    margin: 0 auto 20px auto;
+    padding: 15mm 16mm 14mm 16mm;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  @media print {
+    body { background-color: #faf6ee; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* Signature Rainbow Top Strip */
+  .top-rainbow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #e86f2c 20%, #1b9e85 20% 40%, #3b66d6 40% 60%, #8b5cf6 60% 80%, #d93870 80%);
+  }
+
+  /* Mustard Header Banner */
+  .topic-banner {
+    background-color: #d99b26;
+    border-radius: 12px;
+    padding: 10px 18px 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .topic-num {
+    width: 38px;
+    height: 38px;
+    background-color: #faf6ee;
+    color: #8a5a00;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .topic-titles { display: flex; flex-direction: column; }
+  .topic-cat { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #4a3000; margin-bottom: 1px; }
+  .topic-name { font-size: 17px; font-weight: 800; color: #1a1200; letter-spacing: -0.3px; }
+
+  /* Typography & Highlights */
+  .intro-text { font-size: 12px; color: #3d352e; margin-bottom: 10px; }
+  mark { background-color: #f9e076; color: #1a1200; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; background-color: #efe8d8; color: #b91c1c; padding: 2px 5px; border-radius: 4px; border: 1px solid #dfd3bc; }
+
+  /* Unique Layout Component A: Spotlight Box */
+  .spotlight-box {
+    background-color: #ffffff;
+    border: 1.8px solid #e0b44c;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .spotlight-title { font-size: 11px; font-weight: 800; color: #8a5a00; text-transform: uppercase; margin-bottom: 4px; }
+  .spotlight-content { font-size: 11.5px; color: #231f20; }
+
+  /* Unique Layout Component B: Grid Cards (Page 2) */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .grid-card {
+    background: #ffffff;
+    border: 1.5px solid #e6dec8;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .grid-card h4 { font-size: 12.5px; font-weight: 800; color: #1a1200; margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .grid-card p { font-size: 11px; color: #574e42; }
+
+  /* Tables */
+  table.study-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid #e6dec8;
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+  table.study-table th {
+    background-color: #f3ead6;
+    color: #5c4308;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1.5px solid #e0d4b8;
+  }
+  table.study-table td { padding: 7px 10px; border-bottom: 1px solid #f0e9da; color: #2c2620; vertical-align: top; }
+  table.study-table tr:last-child td { border-bottom: none; }
+
+  /* Step Flow List (Page 3) */
+  .step-flow { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .step-row {
+    background: #ffffff;
+    border-left: 4px solid #3b66d6;
+    border-radius: 8px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #e6dec8; border-right: 1px solid #e6dec8; border-bottom: 1px solid #e6dec8;
+  }
+  .step-row.teal { border-left-color: #1b9e85; }
+  .step-row.orange { border-left-color: #e86f2c; }
+  .step-row.purple { border-left-color: #8b5cf6; }
+  .step-info h5 { font-size: 12px; font-weight: 800; color: #1a1200; margin-bottom: 2px; }
+  .step-info p { font-size: 11px; color: #574e42; }
+  .step-code { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; background: #efe8d8; padding: 4px 8px; border-radius: 6px; color: #b91c1c; }
+
+  /* Callouts */
+  .callout-green { background-color: #e6f7f2; border-left: 4px solid #1b9e85; border-radius: 8px; padding: 9px 12px; margin-bottom: 10px; font-size: 11.5px; }
+  .callout-green .label { font-size: 9px; font-weight: 800; color: #0f6856; text-transform: uppercase; margin-bottom: 2px; }
+  .callout-red { background-color: #fdeeed; border-left: 4px solid #dc2626; border-radius: 8px; padding: 9px 12px; margin-bottom: 10px; font-size: 11.5px; }
+  .callout-red .label { font-size: 9px; font-weight: 800; color: #b91c1c; text-transform: uppercase; margin-bottom: 2px; }
+
+  /* Footer */
+  .page-footer {
+    position: absolute; bottom: 8mm; left: 16mm; right: 16mm;
+    display: flex; justify-content: space-between;
+    font-size: 9px; font-weight: 700; color: #9c9180;
+    border-top: 1px solid #e6dec8; padding-top: 4px; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: FOUNDATIONS & THE 4 ROOMS -->
+<div class="page">
+  <div class="top-rainbow"></div>
+  <div class="topic-banner">
+    <div class="topic-num">01</div>
+    <div class="topic-titles">
+      <span class="topic-cat">FOUNDATIONS</span>
+      <span class="topic-name">Git vs GitHub & The 4-Room Architecture</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    <mark>Git</mark> is your offline laptop time-machine camera. <mark>GitHub</mark> is the online cloud storage where you upload those snapshots to share with your hackathon team.
+  </p>
+
+  <div class="spotlight-box">
+    <div class="spotlight-title">CORE MENTAL MODEL: WHY DO WE HAVE 4 ROOMS?</div>
+    <div class="spotlight-content">
+      Instead of saving directly to the cloud, files move through 4 distinct stages. When you edit code, it sits in your <strong>Working Directory (Room 1)</strong>. Running <code>git add</code> moves chosen files to the <strong>Staging Area (Room 2 - the waiting tray)</strong> so you can pick only clean files. Running <code>git commit</code> packs them into your <strong>Local Repo (Room 3)</strong> offline. Finally, <code>git push</code> sends them to <strong>GitHub (Room 4)</strong>.
+    </div>
+  </div>
+
+  <div style="background: #ffffff; border: 1.5px solid #e6dec8; border-radius: 10px; padding: 12px; margin-bottom: 12px;">
+    <h4 style="font-size: 12px; font-weight: 800; color: #1a1200; margin-bottom: 8px;">VS Code File Explorer Indicators (What those letters mean)</h4>
+    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;">
+      <div><code style="color: #1b9e85;">U (Green)</code> → <strong>Untracked:</strong> Brand new file you just created. Git hasn't seen it yet.</div>
+      <div><code style="color: #d99b26;">M (Yellow)</code> → <strong>Modified:</strong> Existing file where you changed or added lines of code.</div>
+      <div><code style="color: #3b66d6;">A (Green)</code> → <strong>Added:</strong> File is staged and waiting inside Room 2 for your next commit.</div>
+    </div>
+  </div>
+
+  <div class="callout-green">
+    <div class="label">Exam / Viva Insight</div>
+    <div><strong>Why use a Staging Area?</strong> It lets you review your edits and group related changes into clean, atomic commits rather than blindly dumping a messy mix of test files and bug fixes into your history.</div>
+  </div>
+
+  <div class="page-footer"><span>Git & GitHub Master Guide</span><span>Page 1</span></div>
+</div>
+
+<!-- PAGE 2: COMMAND MATRIX -->
+<div class="page">
+  <div class="top-rainbow"></div>
+  <div class="topic-banner">
+    <div class="topic-num">02</div>
+    <div class="topic-titles">
+      <span class="topic-cat">WORKFLOW & SYNTAX</span>
+      <span class="topic-name">Init, Clone, Fork & The Daily Command Matrix</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    Never run setup commands twice. Use <code>git init</code> for brand-new local folders, <code>git clone</code> to download team repos, and the 3-step loop daily.
+  </p>
+
+  <div class="grid-2x2">
+    <div class="grid-card">
+      <h4>git init <span>[Local]</span></h4>
+      <p>Creates a hidden <code>.git</code> folder. Run only once when starting a brand new project on your laptop.</p>
+    </div>
+    <div class="grid-card">
+      <h4>git clone &lt;url&gt; <span>[Remote]</span></h4>
+      <p>Downloads an existing GitHub repository and links it to your laptop automatically. Never use init after cloning.</p>
+    </div>
+    <div class="grid-card">
+      <h4>Fork Button <span>[GitHub]</span></h4>
+      <p>Copies someone else's project into your account so you can modify it safely and open a Pull Request.</p>
+    </div>
+    <div class="grid-card">
+      <h4>git push -u origin main <span>[Shortcut]</span></h4>
+      <p>Uploads code and locks in <code>-u</code> so future pushes require only typing <code>git push</code>.</p>
+    </div>
+  </div>
+
+  <table class="study-table">
+    <thead>
+      <tr>
+        <th style="width: 32%;">Command</th>
+        <th style="width: 25%;">When to Use</th>
+        <th>What It Actually Does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>git status</code></td><td>Anytime</td><td>Shows untracked (red), modified (yellow), and staged files.</td></tr>
+      <tr><td><code>git add .</code></td><td>Before committing</td><td>Moves all modified/new files into the Staging Area waiting tray.</td></tr>
+      <tr><td><code>git commit -m "msg"</code></td><td>After staging</td><td>Permanently saves a snapshot locally with your message.</td></tr>
+      <tr><td><code>git pull origin main</code></td><td>Before coding / pushing</td><td>Downloads and merges teammates' latest updates from GitHub.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-red">
+    <div class="label">Common Mistake</div>
+    <div>Forgetting to write <code>-m "message"</code> traps your terminal in Vim. Press <code>Esc</code>, type <code>:wq</code>, and press Enter to escape.</div>
+  </div>
+
+  <div class="page-footer"><span>Git & GitHub Master Guide</span><span>Page 2</span></div>
+</div>
+
+<!-- PAGE 3: HACKATHON TEAMWORK -->
+<div class="page">
+  <div class="top-rainbow"></div>
+  <div class="topic-banner">
+    <div class="topic-num">03</div>
+    <div class="topic-titles">
+      <span class="topic-cat">HACKATHON COLLABORATION</span>
+      <span class="topic-name">The 4-Person Parallel Branch Workflow</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    Never code directly on <code>main</code> during a hackathon. Use isolated feature branches so teammates never overwrite each other's work.
+  </p>
+
+  <div class="step-flow">
+    <div class="step-row">
+      <div class="step-info">
+        <h5>1. Create Your Feature Branch</h5>
+        <p>Before typing any code, branch off from main into your own workspace.</p>
+      </div>
+      <div class="step-code">git switch -c anish-ui</div>
+    </div>
+    <div class="step-row teal">
+      <div class="step-info">
+        <h5>2. Code, Add & Commit Locally</h5>
+        <p>Build your feature freely. If it breaks, main remains 100% safe.</p>
+      </div>
+      <div class="step-code">git add . && git commit</div>
+    </div>
+    <div class="step-row orange">
+      <div class="step-info">
+        <h5>3. Push Your Branch to GitHub</h5>
+        <p>Upload your isolated branch to the cloud repository.</p>
+      </div>
+      <div class="step-code">git push -u origin anish-ui</div>
+    </div>
+    <div class="step-row purple">
+      <div class="step-info">
+        <h5>4. Open Pull Request & Merge</h5>
+        <p>Go to GitHub, create a PR, merge it into main, then run <code>git pull origin main</code>.</p>
+      </div>
+      <div class="step-code">Merge PR + Pull</div>
+    </div>
+  </div>
+
+  <div class="callout-green">
+    <div class="label">Pro Tip: Protect Your Secrets</div>
+    <div>Always create a <code>.gitignore</code> file for <code>node_modules/</code>, <code>*.exe</code>, and <code>.env</code>. If you accidentally pushed a secret file once, wipe Git cache with: <code>git rm -r --cached .</code></div>
+  </div>
+
+  <div class="page-footer"><span>Git & GitHub Master Guide</span><span>Page 3</span></div>
+</div>
+
+<!-- PAGE 4: CONFLICTS & RESCUE -->
+<div class="page">
+  <div class="top-rainbow"></div>
+  <div class="topic-banner">
+    <div class="topic-num">04</div>
+    <div class="topic-titles">
+      <span class="topic-cat">EMERGENCY RESCUE</span>
+      <span class="topic-name">Resolving Merge Conflicts & Emergency Commands</span>
+    </div>
+  </div>
+
+  <p class="intro-text">
+    Conflicts happen when two people edit the exact same line. VS Code makes fixing them effortless with built-in selection buttons.
+  </p>
+
+  <table class="study-table">
+    <thead>
+      <tr>
+        <th style="width: 32%;">The Panic Situation</th>
+        <th style="width: 33%;">Exact Rescue Command</th>
+        <th>How It Works</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Blocked by uncommitted changes during pull</strong></td>
+        <td><code>git stash</code><br><code>git pull origin main</code><br><code>git stash pop</code></td>
+        <td>Hides your half-finished work temporarily, pulls code, and restores your edits on top.</td>
+      </tr>
+      <tr>
+        <td><strong>Staged the wrong file by mistake</strong></td>
+        <td><code>git restore --staged &lt;file&gt;</code></td>
+        <td>Pulls the file out of the Staging Area without deleting any of your written code.</td>
+      </tr>
+      <tr>
+        <td><strong>Committed too early / need to undo last commit</strong></td>
+        <td><code>git reset --soft HEAD~1</code></td>
+        <td>Undoes the commit while keeping all your files completely safe in VS Code.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="spotlight-box" style="margin-top: 10px;">
+    <div class="spotlight-title">THE GOLDEN RULE OF MERGE CONFLICTS</div>
+    <div class="spotlight-content">
+      When you see <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; main</code> in your code, click <strong>Accept Current Change</strong> or <strong>Accept Incoming Change</strong> right above the code box in VS Code, save the file, and run <code>git add .</code> → <code>git commit</code> → <code>git push</code>. Never force push (<code>git push -f</code>) on a shared team branch!
+    </div>
+  </div>
+
+  <div class="page-footer"><span>Git & GitHub Master Guide</span><span>Page 4</span></div>
+</div>
+
+</body>
+</html>
+
+
