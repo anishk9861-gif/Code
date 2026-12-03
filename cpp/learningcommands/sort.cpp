@@ -14,3 +14,9 @@ std::cout<<a[3];
 }
 
 // sort(a, a + n, greater<int>()); 
+
+
+
+
+
+

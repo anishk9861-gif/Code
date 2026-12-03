@@ -1,0 +1,67 @@
+STL - Standard Template Library
+
+- Containers 
+- Iterations
+- Algorithms
+- Functions
+
+
+1. Containers 
+predefined assets that store values  .
+
+->Sequential 
+   - vetors
+   - stack
+   - queue
+   - Pair (not a container)
+
+-> Ordered
+   - Maps
+   - Multimap
+   - Set 
+   - Multiset
+
+-> Unordered
+   - unordered Maps
+   - unordered Set
+
+
+
+*Nested Containers*
+
+- Vector  <vector<int>>
+- map  <int,vector<int>>
+- set  <pair<int,string>>
+- vector  <map<int,set<int>>>
+
+
+
+Iterators
+
+-point to memory address of Containers.
+-begin() , end()
+-vector<int>::iterator it;
+
+-continuity for Containers
+
+
+Algorithms 
+
+-Upper bound
+-lower bound
+-Sort(comparator)
+-max_element
+-min_element
+-accumulate
+-reverse
+-count 
+-find
+-next permutations
+-prev_permutations
+
+
+Functors
+
+-Classes whih act as functions (not that important for now , for cp)
+
+

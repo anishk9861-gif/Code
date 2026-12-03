@@ -12,10 +12,5 @@ int main() {
     cout<<"Yes, these are sides of a traingle" ;
 
     else cout<<"No , these cant form a traingle";
-
-
-
-
-
 }
 

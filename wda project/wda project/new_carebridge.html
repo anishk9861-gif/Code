@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>CareBridge: Connecting people to better healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="new_carebridge.css">
+</head>
+
+<body>
+    
+    <header><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true">
+                
+                <!-- <path d="M16 24.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8c0 5.4-7.5 10-7.5 10z" -->
+                    fill="#fff" />
+            </svg>CareBridge</span>
+        <nav><a href="#doctors">Doctors</a><a href="#near">Hospitals</a><a href="#meds">Medicines</a><a
+                href="#clinic">Clinic info</a></nav><button class="btn sos" id="sos">Emergency</button>
+    </header>
+    <main>
+        <div class="hero">
+            <div class="l">
+                <h1>Connecting people to better healthcare.</h1>
+                <p class="sub">Quality care for your well-being. Your health is our top priority, with verified doctors
+                    available online, at home and at the hospital.</p>
+                <!-- <svg class="ecg" viewBox="0 0 520 80" aria-hidden="true">
+                    <path
+                        d="M0 40H80L95 40L105 10L120 70L135 40H210L225 40L235 22L248 58L258 40H340L355 40L365 4L382 76L398 40H520" />
+                </svg> -->
+                <ol class="steps">
+                    <li><b>Share your symptoms</b><span>Our care assistant gathers the details a doctor needs.</span>
+                    </li>
+                    <li><b>Consult the right specialist</b><span>Compare verified doctors and book an
+                            appointment.</span></li>
+                    <li><b>Follow your care plan</b><span>Prescribed medicines and next steps in one place.</span></li>
+                </ol>
+            </div>
+            <div class="chat" role="region" aria-label="Chat with BridgeBot">
+                <div class="ch"><span class="live"></span>
+                    <div>BridgeBot, Care Assistant<br><small>AI nurse assistant</small></div>
+                </div>
+                <div id="log" aria-live="polite"></div>
+                <div class="chips" id="chips"></div>
+                <form class="send" id="f"><input id="q" placeholder="Describe your symptoms…" aria-label="Your symptoms"
+                        autocomplete="off"><button class="btn">Send</button></form>
+            </div>
+        </div>
+
+         <section id="doctors">
+            <h2>Our doctors</h2>
+            <p class="sub" id="match">Share your symptoms with Asha to see your best match.</p>
+            <div class="tabs" id="tabs"><button class="on" data-t="all">All doctors</button><button data-t="online">Online</button><button data-t="home">Home visit</button><button data-t="hospital">At
+                    hospital</button></div>
+            <!-- <div class="grid" id="dg"><article class="dc"><div class="top"><div class="av" style="background:#5B6672">SV</div><div><h3>Dr. Sanjay Verma</h3><div class="mut">Cardiologist</div><div class="mut">21 years of experience, rated 4.9 out of 5</div></div></div><p><b>Credentials</b><br>MBBS, DM Cardiology, PGIMER</p><p><b>Past experience</b><br>Led the cath lab at a 400-bed hospital; over 5,000 angioplasties</p><p><b>Clinic hours</b><br>Mon, Wed, Fri, 10:00 am to 4:00 pm</p><div><span class="pill">Ayushman Bharat</span><span class="pill">ICICI Lombard</span></div><div><span class="pill v">Online video</span><span class="pill v">I will go to the hospital</span></div><div class="foot"><b>₹900</b><button class="btn">Book appointment</button></div></article><article class="dc"><div class="top"><div class="av" style="background:#2E3A46">RS</div><div><h3>Dr. Ritu Sharma</h3><div class="mut">Orthopedic Surgeon</div><div class="mut">17 years of experience, rated 4.9 out of 5</div></div></div><p><b>Credentials</b><br>MBBS, MS Orthopaedics, AIIMS Delhi</p><p><b>Past experience</b><br>Joint replacement and sports injury surgeon; 2,000+ operations</p><p><b>Clinic hours</b><br>Mon to Fri, 12:00 pm to 6:00 pm</p><div><span class="pill">Ayushman Bharat</span><span class="pill">ICICI Lombard</span></div><div><span class="pill v">Online video</span><span class="pill v">I will go to the hospital</span></div><div class="foot"><b>₹850</b><button class="btn">Book appointment</button></div></article><article class="dc"><div class="top"><div class="av" style="background:#33414E">MK</div><div><h3>Dr. Meera Kapoor</h3><div class="mut">General Physician</div><div class="mut">14 years of experience, rated 4.9 out of 5</div></div></div><p><b>Credentials</b><br>MBBS, MD Medicine, AIIMS Delhi</p><p><b>Past experience</b><br>Former registrar at Safdarjung Hospital; 9 years running a family clinic</p><p><b>Clinic hours</b><br>Mon to Sat, 9:00 am to 5:00 pm</p><div><span class="pill">Ayushman Bharat</span><span class="pill">Star Health</span></div><div><span class="pill v">Online video</span><span class="pill v">Doctor visits me</span><span class="pill v">I will go to the hospital</span></div><div class="foot"><b>₹500</b><button class="btn">Book appointment</button></div></article><article class="dc"><div class="top"><div class="av" style="background:#6B7785">KM</div><div><h3>Dr. Kabir Menon</h3><div class="mut">Neurologist</div><div class="mut">16 years of experience, rated 4.8 out of 5</div></div></div><p><b>Credentials</b><br>MBBS, DM Neurology, NIMHANS</p><p><b>Past experience</b><br>Headache and stroke specialist; 10 years in a neuro ICU</p><p><b>Clinic hours</b><br>Tue to Sat, 11:00 am to 5:00 pm</p><div><span class="pill">Niva Bupa</span><span class="pill">HDFC ERGO</span></div><div><span class="pill v">Online video</span><span class="pill v">I will go to the hospital</span></div><div class="foot"><b>₹850</b><button class="btn">Book appointment</button></div></article><article class="dc"><div class="top"><div class="av" style="background:#566573">FA</div><div><h3>Dr. Farhan Ali</h3><div class="mut">Gastroenterologist</div><div class="mut">13 years of experience, rated 4.8 out of 5</div></div></div><p><b>Credentials</b><br>MBBS, MD, DM Gastroenterology</p><p><b>Past experience</b><br>Performed 3,000+ endoscopies; ex-consultant at a liver institute</p><p><b>Clinic hours</b><br>Mon to Sat, 9:30 am to 3:30 pm</p><div><span class="pill">HDFC ERGO</span><span class="pill">Star Health</span></div><div><span class="pill v">Online video</span><span class="pill v">Doctor visits me</span><span class="pill v">I will go to the hospital</span></div><div class="foot"><b>₹800</b><button class="btn">Book appointment</button></div></article><article class="dc"><div class="top"><div class="av" style="background:#3F4C58">IN</div><div><h3>Dr. Isha Nair</h3><div class="mut">Dermatologist</div><div class="mut">11 years of experience, rated 4.8 out of 5</div></div></div><p><b>Credentials</b><br>MBBS, MD Dermatology, Maulana Azad</p><p><b>Past experience</b><br>Skin and allergy specialist; 7 years at a teaching hospital OPD</p><p><b>Clinic hours</b><br>Tue to Sat, 10:00 am to 5:00 pm</p><div><span class="pill">Star Health</span><span class="pill">Niva Bupa</span></div><div><span class="pill v">Online video</span><span class="pill v">I will go to the hospital</span></div><div class="foot"><b>₹700</b><button class="btn">Book appointment</button></div></article><article class="dc"><div class="top"><div class="av" style="background:#4A5866">AR</div><div><h3>Dr. Arjun Rao</h3><div class="mut">General Physician</div><div class="mut">8 years of experience, rated 4.7 out of 5</div></div></div><p><b>Credentials</b><br>MBBS, DNB Family Medicine</p><p><b>Past experience</b><br>6 years in emergency and fever clinics at a district hospital</p><p><b>Clinic hours</b><br>Mon to Fri, 11:00 am to 7:00 pm</p><div><span class="pill">HDFC ERGO</span><span class="pill">Niva Bupa</span></div><div><span class="pill v">Online video</span><span class="pill v">Doctor visits me</span></div><div class="foot"><b>₹400</b><button class="btn">Book appointment</button></div></article></div> -->
+        </section>
+
+
+        <section id="near">
+            <h2>Hospitals near you</h2>
+            <p class="sub" id="ln">Allow location access to see the nearest hospitals and emergency rooms.</p>
+            <p><button class="btn" id="find">Use my location</button></p>
+            <div class="grid" id="hl"></div>
+        </section>
+
+        <section id="meds">
+            <h2>Your medicines</h2>
+            <p class="sub" id="mh">After your consultation, the medicines your doctor advises appear here.</p>
+            <div class="bar">
+                <div id="pb"></div>
+            </div>
+            <div id="mg"></div>
+            <div id="sg"></div>
+        </section>
+
+        <section id="clinic">
+            <h2>Clinic hours and insurance</h2>
+            <div class="two">
+                <div class="dc">
+                    <h3>Clinic hours</h3>
+                    <table>
+                        <tr>
+                            <td>Monday to Friday</td>
+                            <td>9:00 am to 6:00 pm</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>9:00 am to 2:00 pm</td>
+                        </tr>
+                        <tr>
+                            <td>Online consults</td>
+                            <td>8:00 am to 10:00 pm</td>
+                        </tr>
+                        <tr>
+                            <td>Emergency and ambulance</td>
+                            <td>24 hours</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="dc">
+                    <h3>Insurance we accept</h3>
+                    <div><span class="pill">Ayushman Bharat</span><span class="pill">Star Health</span><span
+                            class="pill">HDFC ERGO</span><span class="pill">ICICI Lombard</span><span class="pill">Niva
+                            Bupa</span></div>
+                    <p class="mut">Cashless claims are checked when you book.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>CareBridge is a student project. Doctors, hospitals and prescriptions here are demo data, and nothing on
+        this page is medical advice. In an emergency, call 112.</footer>
+    <div class="modal" id="bk"></div>
+    <div class="modal" id="am"></div>
+    
+    <script src="new_carebridge.js"></script>
+    
+</body>
+
+</html>

@@ -2,7 +2,7 @@
 // using namespace std;
 // int main(){
 //     int x = 3;
-//     int* p = &x ;
+//     int *p = &x ;
 //     cout<<&x<<endl;
 //     cout<<p<<endl;  //now we will get same address output
                    //we have stored address of x inside p

@@ -16,10 +16,4 @@ int main() {
     if (a>b) cout<<"Seller made loss"<<endl<<loss;
     else if (b>a) {cout<<"Seller made profit"<<endl<<profit ;}
     else { cout<< " Seller made no profit no loss" ;}
-
-
-
-
-
-
 }
